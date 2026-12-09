@@ -1,4 +1,4 @@
-import { Component } from 'react'
+import { useState } from 'react'
 import { Container, Row, Col } from 'react-bootstrap'
 import MyNav from './components/MyNav'
 import Welcome from './components/Welcome'
@@ -6,27 +6,18 @@ import Books from './components/Books'
 import CommentArea from './components/CommentArea'
 import MyFooter from './components/MyFooter'
 
-class App extends Component  {
+const App = () => {
+  // libro cliccato, condiviso tra Books e CommentArea (state lifting)
+  const [selezionato, setSelezionato] = useState(null)
 
-   state = {
-    selezionato: null, // libro cliccato, condiviso tra Books e CommentArea
-  }
-
-  seleziona = (libro) => {
-    this.setState({ selezionato: libro })
-  }
-
- render() {
-    const { selezionato } = this.state
-
-    return (
-      <>
-        <MyNav />
+  return (
+    <>
+      <MyNav />
         <Welcome />
         <Container>
           <Row className="g-4">
             <Col md={8}>
-              <Books selezionato={selezionato} onSeleziona={this.seleziona} />
+              <Books selezionato={selezionato} onSeleziona={setSelezionato} />
             </Col>
             <Col md={4}>
               <CommentArea libro={selezionato} />
@@ -37,6 +28,5 @@ class App extends Component  {
       </>
     )
   }
-}
 
 export default App
