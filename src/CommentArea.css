@@ -1,9 +1,12 @@
 /* sticky solo da md in su: su mobile le colonne sono impilate */
 @media (min-width: 768px) {
-  .comment-area {
-    position: sticky;
-    top: 72px; /* altezza navbar + un po' di respiro */
-    max-height: calc(100vh - 90px);
-    overflow-y: auto;
-  }
+    .comment-area {
+        position: sticky;
+        /* altezza navbar + un gap */
+        top: 72px;
+        /* evita che la colonna sticky sia più alta dello schermo
+   (90px = 72px navbar + margine), così lo sticky non si rompe */
+        max-height: calc(100vh - 90px);
+        overflow-y: auto;
+    }
 }

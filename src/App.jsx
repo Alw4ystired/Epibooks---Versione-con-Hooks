@@ -1,10 +1,10 @@
 import { Component } from 'react'
-import { Container, Row, Col, Card } from 'react-bootstrap'
+import { Container, Row, Col } from 'react-bootstrap'
 import MyNav from './components/MyNav'
 import Welcome from './components/Welcome'
 import Books from './components/Books'
-import MyFooter from './components/MyFooter'
 import CommentArea from './components/CommentArea'
+import MyFooter from './components/MyFooter'
 
 class App extends Component  {
 
